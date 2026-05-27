@@ -1,0 +1,14 @@
+.dev/**
+.vscode/**
+coverage/**
+docs/**
+node_modules/**/.cache/**
+src/**
+test/**
+.env
+.env.*
+.esbuild.mjs
+eslint.config.mjs
+tsconfig.json
+vitest.config.ts
+*.map

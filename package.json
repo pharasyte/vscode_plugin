@@ -1,0 +1,146 @@
+{
+	"name": "li-autocomplete",
+	"displayName": "LI Autocomplete",
+	"description": "Standalone VS Code autocomplete extension inspired by GitHub Copilot's inline completion architecture.",
+	"version": "0.1.0",
+	"publisher": "li-dev",
+	"private": true,
+	"license": "UNLICENSED",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"AI",
+		"Programming Languages"
+	],
+	"keywords": [
+		"autocomplete",
+		"inline-completions",
+		"ai",
+		"llama.cpp",
+		"openai-compatible"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "liAutocomplete.toggle",
+				"title": "LI Autocomplete: Toggle"
+			},
+			{
+				"command": "liAutocomplete.showOutput",
+				"title": "LI Autocomplete: Show Output"
+			},
+			{
+				"command": "liAutocomplete.clearCaches",
+				"title": "LI Autocomplete: Clear Caches"
+			},
+			{
+				"command": "liAutocomplete.showLastRequest",
+				"title": "LI Autocomplete: Show Last Request"
+			}
+		],
+		"configuration": {
+			"title": "LI Autocomplete",
+			"properties": {
+				"li.autocomplete.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable the LI Autocomplete extension."
+				},
+				"li.autocomplete.languages": {
+					"type": "array",
+					"default": [
+						"*"
+					],
+					"items": {
+						"type": "string"
+					},
+					"description": "Language IDs where LI Autocomplete should register inline completion providers. Use * for all languages."
+				},
+				"li.autocomplete.inlineCompletions.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable classic inline ghost-text completion provider registration."
+				},
+				"li.autocomplete.nextEditSuggestions.enabled": {
+					"type": "boolean",
+					"default": true,
+					"scope": "language-overridable",
+					"description": "Enable Next Edit Suggestions when later stages implement them."
+				},
+				"li.autocomplete.nextEditSuggestions.fixes": {
+					"type": "boolean",
+					"default": true,
+					"scope": "language-overridable",
+					"description": "Enable diagnostic correction suggestions when later stages implement them."
+				},
+				"li.autocomplete.backend.endpoint": {
+					"type": "string",
+					"default": "http://127.0.0.1:8080/v1",
+					"description": "OpenAI-compatible API base URL for later backend integration."
+				},
+				"li.autocomplete.backend.model": {
+					"type": "string",
+					"default": "",
+					"description": "Model name sent to the OpenAI-compatible backend when later stages add requests."
+				},
+				"li.autocomplete.backend.apiKeyEnvironmentVariable": {
+					"type": "string",
+					"default": "LI_AUTOCOMPLETE_API_KEY",
+					"description": "Environment variable that stores the backend API key."
+				},
+				"li.autocomplete.debounceMs": {
+					"type": "number",
+					"default": 50,
+					"minimum": 0,
+					"description": "Provider debounce delay used when proposed inline completion metadata is enabled."
+				},
+				"li.autocomplete.logLevel": {
+					"type": "string",
+					"default": "info",
+					"enum": [
+						"trace",
+						"debug",
+						"info",
+						"warn",
+						"error",
+						"off"
+					],
+					"description": "Minimum log level written to the LI Autocomplete output channel."
+				},
+				"li.autocomplete.experimental.useProposedInlineCompletionMetadata": {
+					"type": "boolean",
+					"default": false,
+					"description": "Attempt to use Copilot-style proposed inline completion provider metadata when available."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"build": "node .esbuild.mjs",
+		"compile": "node .esbuild.mjs --watch --dev",
+		"watch": "npm-run-all -p watch:*",
+		"watch:esbuild": "node .esbuild.mjs --watch --dev",
+		"watch:tsc": "tsc --noEmit --watch",
+		"typecheck": "tsc --noEmit",
+		"lint": "eslint src --max-warnings=0",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.15.0",
+		"@types/node": "^22.10.0",
+		"@types/vscode": "^1.90.0",
+		"esbuild": "^0.24.0",
+		"eslint": "^9.15.0",
+		"npm": "^10.9.8",
+		"npm-run-all": "^4.1.5",
+		"typescript": "^5.6.3",
+		"typescript-eslint": "^8.15.0",
+		"vitest": "^2.1.5"
+	}
+}
